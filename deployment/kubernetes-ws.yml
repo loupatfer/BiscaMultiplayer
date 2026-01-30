@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: websocket-server
+  namespace: xxx
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: websocket-server
+  template:
+    metadata:
+      labels:
+        app: websocket-server
+    spec:
+      priorityClassName: low-priority
+      containers:
+        - name: websocket-server
+          image: registry-xxx.xxx.xxx.xxx/ws:v1.0.0
+          ports:
+            - containerPort: 3000
+          env:
+            - name: REDIS_URL
+              value: "redis://redis:6379"
+            - name: API_URL
+              value: "http://laravel-app/api"
+            - name: API_SECRET
+              value: "g36_websocket_secret_xK9mN2pQ7rT4wY1z"
+            - name: PORT
+              value: "3000"
+

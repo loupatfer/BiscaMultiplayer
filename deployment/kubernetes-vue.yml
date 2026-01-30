@@ -1,0 +1,39 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vue-app
+  namespace: xxx
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: vue-app
+  template:
+    metadata:
+      labels:
+        app: vue-app
+    spec:
+      priorityClassName: low-priority
+      containers:
+        - name: web
+          image: registry-xxx.xxx.xxx.xxx/web:v1.0.0
+          resources:
+            requests:
+              memory: "64Mi"
+              cpu: "50m"
+            limits:
+              memory: "128Mi"
+              cpu: "100m"
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: vue-app
+  namespace: xxx
+spec:
+  ports:
+    - port: 80
+  selector:
+    app: vue-app

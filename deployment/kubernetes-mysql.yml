@@ -1,0 +1,49 @@
+# mysql-deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mysql
+  namespace: xxx
+spec:
+  selector:
+    matchLabels:
+      app: mysql
+  template:
+    metadata:
+      labels:
+        app: mysql
+    spec:
+      priorityClassName: high-priority
+      containers:
+        - name: mysql
+          image: mysql:8.0
+          env:
+          - name: MYSQL_DATABASE
+            value: api
+          - name: MYSQL_USER
+            value: sail
+          - name: MYSQL_PASSWORD
+            value: password
+          - name: MYSQL_ROOT_PASSWORD
+            value: rootpassword
+          ports:
+            - containerPort: 3306
+          resources:
+            requests:
+              memory: "384Mi"
+              cpu: "200m"
+            limits:
+              memory: "1Gi"
+              cpu: "500m"
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mysql
+  namespace: xxx
+spec:
+  ports:
+    - port: 3306
+  selector:
+    app: mysql

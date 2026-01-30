@@ -1,0 +1,45 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: laravel-app
+  namespace: xxx
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: laravel-app
+  template:
+    metadata:
+      labels:
+        app: laravel-app
+    spec:
+      priorityClassName: high-priority
+      containers:
+        - name: api
+          image: registry-xxx.xxx.xxx.xxx/api:v1.0.0
+          resources:
+            requests:
+              memory: "256Mi"
+              cpu: "100m"
+            limits:
+              memory: "512Mi"
+              cpu: "300m"
+          env:
+            - name: REDIS_HOST
+              value: "redis"
+            - name: REDIS_PORT
+              value: "6379"
+            - name: CACHE_STORE
+              value: "redis"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: laravel-app
+  namespace: xxx
+spec:
+  ports:
+    - port: 80
+  selector:
+    app: laravel-app
